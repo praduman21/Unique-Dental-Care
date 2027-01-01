@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unique Dental Care — Devli, Sangam Vihar, New Delhi | Client Presentation Demo</title>
+  <meta name="description" content="Modern dental clinic presentation demo for Unique Dental Care in Devli, Sangam Vihar, New Delhi. Explore sample dental services, patient-first care process, clinic gallery, FAQs, and WhatsApp appointment request integration." />
+  <meta name="keywords" content="Unique Dental Care, Devli, Sangam Vihar, New Delhi, dental clinic demo, dentist appointment, teeth cleaning, dental checkup" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:title" content="Unique Dental Care — Devli, Sangam Vihar, New Delhi (Demo)" />
+  <meta property="og:description" content="Trusted, modern dental care demo website featuring white, deep navy blue, medical teal, and soft light blue styling." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#07172C',
+              900: '#0B2545',
+              800: '#133763',
+              700: '#1C4B82',
+            },
+            tealmed: {
+              600: '#0D9488',
+              500: '#14B8A6',
+              400: '#2DD4BF',
+              50: '#F0FDFA',
+            },
+            skysoft: {
+              100: '#E0F2FE',
+              50: '#F0F9FF',
+            },
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 12px 32px -12px rgba(11, 37, 69, 0.12)',
+            cardHover: '0 22px 44px -16px rgba(11, 37, 69, 0.18)',
+            tealGlow: '0 12px 28px -8px rgba(13, 148, 136, 0.42)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Scroll reveal animation via IntersectionObserver */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth CSS grid accordion transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.3s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Gentle pulse on floating WhatsApp button */
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.5); }
+      70% { box-shadow: 0 0 0 14px rgba(13, 148, 136, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+    }
+    .wa-pulse {
+      animation: waPulse 2.4s infinite;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    section[id] {
+      scroll-margin-top: 86px;
+    }
+  </style>
+</head>
+<body class="bg-white text-navy-900 font-sans antialiased selection:bg-tealmed-500/20 selection:text-navy-900">
+
+  <!-- Subtle Top Presentation Demo Banner -->
+  <div class="bg-navy-950 text-white/90 text-xs border-b border-tealmed-500/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-tealmed-600/30 text-tealmed-400 border border-tealmed-500/40">
+          Demo Mode
+        </span>
+        <span>Client presentation demo for Unique Dental Care — All sample text, doctors, fees, timings, and photos are replaceable.</span>
+      </div>
+      <button type="button" id="openWaConfigTop" class="text-tealmed-400 hover:text-white font-semibold underline underline-offset-2 transition shrink-0">
+        Edit WhatsApp Number
+      </button>
+    </div>
+  </div>
+
+  <!-- 1. Sticky Responsive Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-skysoft-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo / Wordmark -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-navy-900 to-tealmed-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+            <!-- Tooth Inline SVG Icon -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 3c-2.2 0-4 1.8-4 4 0 3.2 1.8 5.2 2.4 8.2.5 2.4.8 5.8 2.4 5.8 1.5 0 1.6-3.2 4.2-3.2s2.7 3.2 4.2 3.2c1.6 0 1.9-3.4 2.4-5.8C19.2 12.2 21 10.2 21 7c0-2.2-1.8-4-4-4-2 0-3.2 1.2-5 1.2S9 3 7 3z" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-heading text-lg sm:text-xl font-extrabold text-navy-900 tracking-tight">
+              Unique Dental Care
+            </span>
+            <span class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-tealmed-600">
+              Devli, Sangam Vihar
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-navy-800" aria-label="Primary Navigation">
+          <a href="#home" class="hover:text-tealmed-600 transition">Home</a>
+          <a href="#about" class="hover:text-tealmed-600 transition">About</a>
+          <a href="#services" class="hover:text-tealmed-600 transition">Services</a>
+          <a href="#why-us" class="hover:text-tealmed-600 transition">Why Us</a>
+          <a href="#process" class="hover:text-tealmed-600 transition">Process</a>
+          <a href="#gallery" class="hover:text-tealmed-600 transition">Gallery</a>
+          <a href="#dentists" class="hover:text-tealmed-600 transition">Dentists</a>
+          <a href="#faq" class="hover:text-tealmed-600 transition">FAQs</a>
+          <a href="#contact" class="hover:text-tealmed-600 transition">Contact</a>
+        </nav>
+
+        <!-- Desktop Header CTA -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="#booking" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-tealmed-600 text-white text-sm font-semibold hover:bg-tealmed-500 transition shadow-tealGlow">
+            <span>Book Appointment</span>
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <button type="button" id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl border border-navy-900/15 text-navy-900 hover:bg-skysoft-50 transition" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg id="mobileMenuIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="hidden lg:hidden bg-white border-t border-skysoft-100 shadow-lg">
+      <div class="px-5 py-5 space-y-1">
+        <a href="#home" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-semibold text-navy-900 hover:bg-skysoft-50">Home</a>
+        <a href="#about" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-semibold text-navy-900 hover:bg-skysoft-50">About</a>
+        <a href="#services" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-semibold text-navy-900 hover:bg-skysoft-50">Services</a>
+        <a href="#why-us" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-semibold text-navy-900 hover:bg-skysoft-50">Why Us</a>
+        <a href="#process" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-semibold text-navy-900 hover:bg-skysoft-50">Process</a>
+        <a href="#gallery" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-semibold text-navy-900 hover:bg-skysoft-50">Gallery</a>
+        <a href="#dentists" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-semibold text-navy-900 hover:bg-skysoft-50">Dentists</a>
+        <a href="#faq" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-semibold text-navy-900 hover:bg-skysoft-50">FAQs</a>
+        <a href="#contact" class="mobile-nav-link block py-2.5 px-3 rounded-lg text-sm font-semibold text-navy-900 hover:bg-skysoft-50">Contact</a>
+        <div class="pt-3 mt-2 border-t border-skysoft-100 flex flex-col gap-2.5">
+          <a href="#booking" class="mobile-nav-link w-full py-3 rounded-xl bg-tealmed-600 text-white text-center font-semibold text-sm">
+            Book Appointment
+          </a>
+          <a href="tel:+918860588795" class="w-full py-3 rounded-xl bg-skysoft-50 text-navy-900 border border-skysoft-100 text-center font-semibold text-sm">
+            Call +91 88605 88795
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1b. Full-Width Premium Hero Banner -->
+    <section id="home" class="relative min-h-[600px] lg:min-h-[680px] flex items-center text-white overflow-hidden bg-navy-900">
+      <!-- High-res dental clinic background photo with clean fallback -->
+      <img
+        src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1920&q=85"
+        alt="Modern dental clinic treatment room"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+        onerror="this.style.display='none';"
+      />
+      <!-- Deep Navy to Medical Teal Gradient Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-900/85 to-tealmed-600/55"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-medium">
+              <span class="w-2 h-2 rounded-full bg-tealmed-400"></span>
+              <span>Devli, Sangam Vihar, New Delhi</span>
+              <span class="text-white/40">|</span>
+              <span class="text-tealmed-400 font-semibold">Client Presentation Demo</span>
+            </div>
+
+            <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight">
+              Gentle, Modern <span class="text-tealmed-400">Dental Care</span> for Confident Smiles
+            </h1>
+
+            <p class="text-base sm:text-lg text-white/85 leading-relaxed max-w-2xl">
+              Welcome to the demo website concept for <strong class="text-white">Unique Dental Care</strong>. Designed to convey clinical hygiene, calm comfort, and transparent communication for patients in Devli, Sangam Vihar.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#booking" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-tealmed-600 text-white font-semibold text-sm sm:text-base hover:bg-tealmed-500 transition shadow-tealGlow">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Book Appointment</span>
+              </a>
+              <a href="tel:+918860588795" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white/10 backdrop-blur-md text-white border border-white/30 font-semibold text-sm sm:text-base hover:bg-white hover:text-navy-900 transition">
+                <svg class="w-5 h-5 text-tealmed-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <span>Call +91 88605 88795</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Right Glassmorphic Image Card -->
+          <div class="hidden lg:block lg:col-span-5 reveal">
+            <div class="p-3 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-cardHover">
+              <div class="relative rounded-2xl overflow-hidden h-80 bg-navy-800">
+                <img
+                  src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=85"
+                  alt="Smiling patient in dental care consultation"
+                  class="w-full h-full object-cover"
+                  onerror="this.src='https://placehold.co/800x600/0B2545/2DD4BF?text=Unique+Dental+Care+(Demo)';"
+                />
+                <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-navy-950/80 text-[11px] font-semibold text-tealmed-400">
+                  Demo Photo • Replace with Clinic Photo
+                </span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 mt-3 text-left">
+                <div class="p-3 rounded-xl bg-white/10 border border-white/15">
+                  <p class="font-heading font-bold text-xs text-white">Clean Hygiene</p>
+                  <p class="text-[11px] text-white/75 mt-0.5">Sample Highlight</p>
+                </div>
+                <div class="p-3 rounded-xl bg-white/10 border border-white/15">
+                  <p class="font-heading font-bold text-xs text-white">Gentle Approach</p>
+                  <p class="text-[11px] text-white/75 mt-0.5">Sample Highlight</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About the Clinic -->
+    <section id="about" class="py-20 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 reveal">
+          <div class="relative rounded-3xl overflow-hidden shadow-card border border-skysoft-100 bg-skysoft-50">
+            <img
+              src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=85"
+              alt="Dentist consulting with patient in bright clinic"
+              loading="lazy"
+              class="w-full h-80 sm:h-[430px] object-cover"
+              onerror="this.src='https://placehold.co/900x600/E0F2FE/0B2545?text=About+Clinic+(Demo)';"
+            />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-navy-900/90 text-white text-xs font-medium">
+              Sample Photo — Replace Before Launch
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5 reveal">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-[0.14em] text-tealmed-600">About the Clinic</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-skysoft-50 border border-skysoft-100 text-[11px] font-semibold text-navy-800">
+              Editable Placeholder Copy
+            </span>
+          </div>
+
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy-900 leading-tight">
+            Patient-Focused Dental Care in Devli, Sangam Vihar
+          </h2>
+
+          <p class="text-navy-800/85 leading-relaxed">
+            This introduction is a replaceable placeholder prepared for <strong>Unique Dental Care, Devli, Sangam Vihar, New Delhi</strong>. Update this section with the clinic’s verified background, care philosophy, and local commitment prior to publishing.
+          </p>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            No years of operation, awards, or patient counts are claimed in this demo. The layout is crafted to emphasize clinical cleanliness, clear treatment explanations, and a welcoming environment for every visit.
+          </p>
+
+          <!-- Editable Highlight Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
+            <div class="p-4 rounded-2xl bg-skysoft-50 border border-skysoft-100">
+              <div class="w-9 h-9 rounded-xl bg-tealmed-600 text-white flex items-center justify-center mb-2.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <h3 class="font-heading text-sm font-bold text-navy-900">Patient-First Care</h3>
+              <p class="text-xs text-slate-600 mt-1">Editable clinic value placeholder.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-skysoft-50 border border-skysoft-100">
+              <div class="w-9 h-9 rounded-xl bg-navy-900 text-tealmed-400 flex items-center justify-center mb-2.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <h3 class="font-heading text-sm font-bold text-navy-900">Modern Sterilization</h3>
+              <p class="text-xs text-slate-600 mt-1">Editable hygiene protocol placeholder.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-skysoft-50 border border-skysoft-100">
+              <div class="w-9 h-9 rounded-xl bg-tealmed-600 text-white flex items-center justify-center mb-2.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 class="font-heading text-sm font-bold text-navy-900">Comfortable Setting</h3>
+              <p class="text-xs text-slate-600 mt-1">Editable clinic atmosphere placeholder.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Dental Services (with category filter tabs & 8 image cards) -->
+    <section id="services" class="py-20 lg:py-24 bg-skysoft-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <div class="inline-flex flex-wrap items-center gap-2 mb-2">
+              <span class="text-xs font-bold uppercase tracking-[0.14em] text-tealmed-600">Dental Services</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-white border border-tealmed-500/30 text-[11px] font-semibold text-navy-900">
+                Sample Categories — To Be Confirmed
+              </span>
+            </div>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy-900">
+              Comprehensive Care Offerings (Demo)
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+              These 8 service categories are placeholders to be confirmed with the clinic. Click <strong>Book This Service</strong> to pre-select it in the appointment form.
+            </p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Dental Service Categories">
+            <button type="button" data-service-filter="all" class="service-tab px-4 py-2 rounded-xl text-sm font-semibold bg-navy-900 text-white transition shadow-sm">
+              All (8)
+            </button>
+            <button type="button" data-service-filter="preventive" class="service-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-navy-900 border border-skysoft-100 hover:border-tealmed-500 transition">
+              Preventive
+            </button>
+            <button type="button" data-service-filter="restorative" class="service-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-navy-900 border border-skysoft-100 hover:border-tealmed-500 transition">
+              Restorative
+            </button>
+            <button type="button" data-service-filter="cosmetic" class="service-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-navy-900 border border-skysoft-100 hover:border-tealmed-500 transition">
+              Cosmetic &amp; Ortho
+            </button>
+          </div>
+        </div>
+
+        <!-- 8 Service Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- 1. Dental Check-up & Consultation -->
+          <article data-category="preventive" class="service-card bg-white rounded-2xl overflow-hidden border border-skysoft-100 shadow-card hover:shadow-cardHover hover:-translate-y-1 transition duration-300 flex flex-col justify-between reveal">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-navy-900">
+                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=700&q=80" alt="Dental check-up and consultation" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/700x450/0B2545/FFFFFF?text=Check-up';" />
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-navy-900/85 text-white text-[10px] font-semibold">Preventive</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-navy-950/75 text-[10px] text-tealmed-400">Demo</span>
+              </div>
+              <div class="p-5">
+                <h3 class="font-heading text-base font-bold text-navy-900">Dental Check-up &amp; Consultation</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  Editable placeholder for routine oral exams, initial assessments, and personalized care guidance.
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button type="button" data-select-service="Dental Check-up & Consultation" class="w-full py-2.5 rounded-xl bg-tealmed-600 text-white text-xs font-semibold hover:bg-tealmed-500 transition">
+                Book This Service
+              </button>
+            </div>
+          </article>
+
+          <!-- 2. Teeth Cleaning & Scaling -->
+          <article data-category="preventive" class="service-card bg-white rounded-2xl overflow-hidden border border-skysoft-100 shadow-card hover:shadow-cardHover hover:-translate-y-1 transition duration-300 flex flex-col justify-between reveal">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-navy-900">
+                <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=700&q=80" alt="Teeth cleaning and scaling" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/700x450/0B2545/FFFFFF?text=Cleaning+%26+Scaling';" />
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-navy-900/85 text-white text-[10px] font-semibold">Preventive</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-navy-950/75 text-[10px] text-tealmed-400">Demo</span>
+              </div>
+              <div class="p-5">
+                <h3 class="font-heading text-base font-bold text-navy-900">Teeth Cleaning &amp; Scaling</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  Editable placeholder for professional plaque removal, polishing, and gum-health maintenance.
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button type="button" data-select-service="Teeth Cleaning & Scaling" class="w-full py-2.5 rounded-xl bg-tealmed-600 text-white text-xs font-semibold hover:bg-tealmed-500 transition">
+                Book This Service
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. Teeth Whitening -->
+          <article data-category="cosmetic" class="service-card bg-white rounded-2xl overflow-hidden border border-skysoft-100 shadow-card hover:shadow-cardHover hover:-translate-y-1 transition duration-300 flex flex-col justify-between reveal">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-navy-900">
+                <img src="https://images.unsplash.com/photo-1581585375342-9c35f1cf8b90?auto=format&fit=crop&w=700&q=80" alt="Bright smile teeth whitening demo" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/700x450/0B2545/FFFFFF?text=Teeth+Whitening';" />
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-tealmed-600 text-white text-[10px] font-semibold">Cosmetic</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-navy-950/75 text-[10px] text-tealmed-400">Demo</span>
+              </div>
+              <div class="p-5">
+                <h3 class="font-heading text-base font-bold text-navy-900">Teeth Whitening</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  Editable placeholder for smile-brightening consultations and clinic-confirmed whitening options.
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button type="button" data-select-service="Teeth Whitening" class="w-full py-2.5 rounded-xl bg-tealmed-600 text-white text-xs font-semibold hover:bg-tealmed-500 transition">
+                Book This Service
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. Tooth Fillings & Restorations -->
+          <article data-category="restorative" class="service-card bg-white rounded-2xl overflow-hidden border border-skysoft-100 shadow-card hover:shadow-cardHover hover:-translate-y-1 transition duration-300 flex flex-col justify-between reveal">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-navy-900">
+                <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=700&q=80" alt="Tooth fillings and dental restorations" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/700x450/0B2545/FFFFFF?text=Tooth+Fillings';" />
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-navy-800 text-tealmed-400 text-[10px] font-semibold">Restorative</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-navy-950/75 text-[10px] text-tealmed-400">Demo</span>
+              </div>
+              <div class="p-5">
+                <h3 class="font-heading text-base font-bold text-navy-900">Tooth Fillings &amp; Restorations</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  Editable placeholder for cavity care and tooth-coloured restorative treatments.
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button type="button" data-select-service="Tooth Fillings & Restorations" class="w-full py-2.5 rounded-xl bg-tealmed-600 text-white text-xs font-semibold hover:bg-tealmed-500 transition">
+                Book This Service
+              </button>
+            </div>
+          </article>
+
+          <!-- 5. Root Canal Treatment -->
+          <article data-category="restorative" class="service-card bg-white rounded-2xl overflow-hidden border border-skysoft-100 shadow-card hover:shadow-cardHover hover:-translate-y-1 transition duration-300 flex flex-col justify-between reveal">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-navy-900">
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&q=80" alt="Root canal dental treatment room" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/700x450/0B2545/FFFFFF?text=Root+Canal';" />
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-navy-800 text-tealmed-400 text-[10px] font-semibold">Restorative</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-navy-950/75 text-[10px] text-tealmed-400">Demo</span>
+              </div>
+              <div class="p-5">
+                <h3 class="font-heading text-base font-bold text-navy-900">Root Canal Treatment</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  Editable placeholder for endodontic evaluation and tooth-saving comfort-focused care.
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button type="button" data-select-service="Root Canal Treatment" class="w-full py-2.5 rounded-xl bg-tealmed-600 text-white text-xs font-semibold hover:bg-tealmed-500 transition">
+                Book This Service
+              </button>
+            </div>
+          </article>
+
+          <!-- 6. Braces & Aligners -->
+          <article data-category="cosmetic" class="service-card bg-white rounded-2xl overflow-hidden border border-skysoft-100 shadow-card hover:shadow-cardHover hover:-translate-y-1 transition duration-300 flex flex-col justify-between reveal">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-navy-900">
+                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80" alt="Orthodontic braces and aligners consultation" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/700x450/0B2545/FFFFFF?text=Braces+%26+Aligners';" />
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-tealmed-600 text-white text-[10px] font-semibold">Cosmetic &amp; Ortho</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-navy-950/75 text-[10px] text-tealmed-400">Demo</span>
+              </div>
+              <div class="p-5">
+                <h3 class="font-heading text-base font-bold text-navy-900">Braces &amp; Aligners</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  Editable placeholder for orthodontic alignment discussions for teens and adults.
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button type="button" data-select-service="Braces & Aligners" class="w-full py-2.5 rounded-xl bg-tealmed-600 text-white text-xs font-semibold hover:bg-tealmed-500 transition">
+                Book This Service
+              </button>
+            </div>
+          </article>
+
+          <!-- 7. Dental Implants -->
+          <article data-category="restorative" class="service-card bg-white rounded-2xl overflow-hidden border border-skysoft-100 shadow-card hover:shadow-cardHover hover:-translate-y-1 transition duration-300 flex flex-col justify-between reveal">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-navy-900">
+                <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=700&q=80" alt="Dental implant model consultation" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/700x450/0B2545/FFFFFF?text=Dental+Implants';" />
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-navy-800 text-tealmed-400 text-[10px] font-semibold">Restorative</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-navy-950/75 text-[10px] text-tealmed-400">Demo</span>
+              </div>
+              <div class="p-5">
+                <h3 class="font-heading text-base font-bold text-navy-900">Dental Implants</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  Editable placeholder for tooth-replacement planning and specialist consultation.
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button type="button" data-select-service="Dental Implants" class="w-full py-2.5 rounded-xl bg-tealmed-600 text-white text-xs font-semibold hover:bg-tealmed-500 transition">
+                Book This Service
+              </button>
+            </div>
+          </article>
+
+          <!-- 8. Cosmetic Dentistry -->
+          <article data-category="cosmetic" class="service-card bg-white rounded-2xl overflow-hidden border border-skysoft-100 shadow-card hover:shadow-cardHover hover:-translate-y-1 transition duration-300 flex flex-col justify-between reveal">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-navy-900">
+                <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=700&q=80" alt="Cosmetic dentistry consultation" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/700x450/0B2545/FFFFFF?text=Cosmetic+Dentistry';" />
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-tealmed-600 text-white text-[10px] font-semibold">Cosmetic</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-navy-950/75 text-[10px] text-tealmed-400">Demo</span>
+              </div>
+              <div class="p-5">
+                <h3 class="font-heading text-base font-bold text-navy-900">Cosmetic Dentistry</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                  Editable placeholder for smile design consultations, veneers, and aesthetic care.
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button type="button" data-select-service="Cosmetic Dentistry" class="w-full py-2.5 rounded-xl bg-tealmed-600 text-white text-xs font-semibold hover:bg-tealmed-500 transition">
+                Book This Service
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Why Choose Us -->
+    <section id="why-us" class="py-20 lg:py-24 bg-navy-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.14em] text-tealmed-400">Why Choose Us</span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold mt-2">
+              Standards Designed Around Patient Comfort
+            </h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs text-white/85 w-fit">
+            Editable Feature Placeholders
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-navy-800/85 border border-white/10 hover:border-tealmed-400/60 transition reveal">
+            <div class="w-11 h-11 rounded-xl bg-tealmed-600/25 text-tealmed-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-lg font-bold">Hygiene &amp; Sterilization</h3>
+            <p class="text-sm text-white/75 mt-2 leading-relaxed">Editable note describing clinic sterilization standards and clean treatment rooms.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-navy-800/85 border border-white/10 hover:border-tealmed-400/60 transition reveal">
+            <div class="w-11 h-11 rounded-xl bg-tealmed-600/25 text-tealmed-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-lg font-bold">Gentle Approach</h3>
+            <p class="text-sm text-white/75 mt-2 leading-relaxed">Editable note highlighting calm, empathetic care for patients of all ages.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-navy-800/85 border border-white/10 hover:border-tealmed-400/60 transition reveal">
+            <div class="w-11 h-11 rounded-xl bg-tealmed-600/25 text-tealmed-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-lg font-bold">Transparent Communication</h3>
+            <p class="text-sm text-white/75 mt-2 leading-relaxed">Editable note emphasizing clear explanations of options before beginning any procedure.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-navy-800/85 border border-white/10 hover:border-tealmed-400/60 transition reveal">
+            <div class="w-11 h-11 rounded-xl bg-tealmed-600/25 text-tealmed-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-lg font-bold">Modern Equipment</h3>
+            <p class="text-sm text-white/75 mt-2 leading-relaxed">Editable placeholder to list verified diagnostic or treatment technology used at the clinic.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-navy-800/85 border border-white/10 hover:border-tealmed-400/60 transition reveal">
+            <div class="w-11 h-11 rounded-xl bg-tealmed-600/25 text-tealmed-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-lg font-bold">Convenient Devli Location</h3>
+            <p class="text-sm text-white/75 mt-2 leading-relaxed">Situated in Devli, Sangam Vihar, New Delhi. Add exact street landmarks before launch.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-navy-800/85 border border-white/10 hover:border-tealmed-400/60 transition reveal">
+            <div class="w-11 h-11 rounded-xl bg-tealmed-600/25 text-tealmed-400 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-heading text-lg font-bold">Flexible Appointment Requests</h3>
+            <p class="text-sm text-white/75 mt-2 leading-relaxed">Easy phone or WhatsApp appointment requests confirmed directly by the clinic team.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Dental Care Process (4-Step Grid) -->
+    <section id="process" class="py-20 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.14em] text-tealmed-600">Dental Care Process</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">
+            Your Visit in 4 Simple Steps
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2">
+            A reassuring, structured pathway from initial conversation to ongoing oral health follow-up.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="relative p-7 rounded-2xl bg-skysoft-50 border border-skysoft-100 hover:border-tealmed-500 transition reveal">
+            <span class="font-heading text-4xl font-extrabold text-navy-900/10 absolute top-5 right-5">01</span>
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-tealmed-400 flex items-center justify-center font-heading font-bold text-sm mb-4">01</div>
+            <h3 class="font-heading text-lg font-bold text-navy-900">Initial Consultation</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Share your concerns, medical history, and goals in a calm, unhurried discussion.
+            </p>
+          </div>
+
+          <div class="relative p-7 rounded-2xl bg-skysoft-50 border border-skysoft-100 hover:border-tealmed-500 transition reveal">
+            <span class="font-heading text-4xl font-extrabold text-navy-900/10 absolute top-5 right-5">02</span>
+            <div class="w-11 h-11 rounded-xl bg-tealmed-600 text-white flex items-center justify-center font-heading font-bold text-sm mb-4">02</div>
+            <h3 class="font-heading text-lg font-bold text-navy-900">Examination &amp; Diagnosis</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Thorough oral examination to identify underlying needs and answer your questions clearly.
+            </p>
+          </div>
+
+          <div class="relative p-7 rounded-2xl bg-skysoft-50 border border-skysoft-100 hover:border-tealmed-500 transition reveal">
+            <span class="font-heading text-4xl font-extrabold text-navy-900/10 absolute top-5 right-5">03</span>
+            <div class="w-11 h-11 rounded-xl bg-navy-900 text-tealmed-400 flex items-center justify-center font-heading font-bold text-sm mb-4">03</div>
+            <h3 class="font-heading text-lg font-bold text-navy-900">Personalized Treatment Plan</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Clear walkthrough of recommended options, visit steps, and editable estimates prior to care.
+            </p>
+          </div>
+
+          <div class="relative p-7 rounded-2xl bg-skysoft-50 border border-skysoft-100 hover:border-tealmed-500 transition reveal">
+            <span class="font-heading text-4xl font-extrabold text-navy-900/10 absolute top-5 right-5">04</span>
+            <div class="w-11 h-11 rounded-xl bg-tealmed-600 text-white flex items-center justify-center font-heading font-bold text-sm mb-4">04</div>
+            <h3 class="font-heading text-lg font-bold text-navy-900">Gentle Care &amp; Follow-Up</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Comfort-focused treatment followed by aftercare guidance and check-in reminders.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Clinic Image Gallery (with Lightbox) -->
+    <section id="gallery" class="py-20 lg:py-24 bg-skysoft-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+          <div>
+            <div class="inline-flex flex-wrap items-center gap-2 mb-2">
+              <span class="text-xs font-bold uppercase tracking-[0.14em] text-tealmed-600">Clinic Gallery</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-white border border-skysoft-100 text-[11px] font-semibold text-navy-900">
+                Replaceable Demo Images
+              </span>
+            </div>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy-900">
+              Inside a Modern Dental Space
+            </h2>
+          </div>
+          <p class="text-xs text-slate-600">Click any photo to view in full-screen lightbox</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <button type="button" data-idx="0" data-full="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=85" data-caption="Treatment Room — Replaceable Demo Photo" class="gallery-btn group relative rounded-2xl overflow-hidden shadow-card hover:shadow-cardHover h-64 text-left reveal">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" alt="Dental treatment room" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/0B2545/FFFFFF?text=Treatment+Room';" />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-navy-950/90 to-transparent text-white">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-tealmed-400">Clinic Interior • Demo</span>
+              <p class="text-sm font-semibold">Modern Treatment Suite</p>
+            </div>
+          </button>
+
+          <button type="button" data-idx="1" data-full="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1400&q=85" data-caption="Patient Consultation — Replaceable Demo Photo" class="gallery-btn group relative rounded-2xl overflow-hidden shadow-card hover:shadow-cardHover h-64 text-left reveal">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80" alt="Patient consultation" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/0B2545/FFFFFF?text=Consultation';" />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-navy-950/90 to-transparent text-white">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-tealmed-400">Consultation • Demo</span>
+              <p class="text-sm font-semibold">Personal Care Discussion</p>
+            </div>
+          </button>
+
+          <button type="button" data-idx="2" data-full="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1400&q=85" data-caption="Smiling Patient — Replaceable Demo Photo" class="gallery-btn group relative rounded-2xl overflow-hidden shadow-card hover:shadow-cardHover h-64 text-left reveal">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80" alt="Smiling patient" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/0B2545/FFFFFF?text=Smiling+Patient';" />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-navy-950/90 to-transparent text-white">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-tealmed-400">Patient Care • Demo</span>
+              <p class="text-sm font-semibold">Confident Smile Experience</p>
+            </div>
+          </button>
+
+          <button type="button" data-idx="3" data-full="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=1400&q=85" data-caption="Diagnostic & Care Tools — Replaceable Demo Photo" class="gallery-btn group relative rounded-2xl overflow-hidden shadow-card hover:shadow-cardHover h-64 text-left reveal">
+            <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80" alt="Dental tools and equipment" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/0B2545/FFFFFF?text=Equipment';" />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-navy-950/90 to-transparent text-white">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-tealmed-400">Hygiene • Demo</span>
+              <p class="text-sm font-semibold">Sanitized Dental Equipment</p>
+            </div>
+          </button>
+
+          <button type="button" data-idx="4" data-full="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1400&q=85" data-caption="Dental Care Planning — Replaceable Demo Photo" class="gallery-btn group relative rounded-2xl overflow-hidden shadow-card hover:shadow-cardHover h-64 text-left reveal">
+            <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800&q=80" alt="Dental model planning" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/0B2545/FFFFFF?text=Care+Planning';" />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-navy-950/90 to-transparent text-white">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-tealmed-400">Planning • Demo</span>
+              <p class="text-sm font-semibold">Restorative Planning</p>
+            </div>
+          </button>
+
+          <button type="button" data-idx="5" data-full="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1400&q=85" data-caption="Welcoming Healthcare Team — Replaceable Demo Photo" class="gallery-btn group relative rounded-2xl overflow-hidden shadow-card hover:shadow-cardHover h-64 text-left reveal">
+            <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80" alt="Healthcare environment" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/0B2545/FFFFFF?text=Healthcare+Team';" />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-navy-950/90 to-transparent text-white">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-tealmed-400">Environment • Demo</span>
+              <p class="text-sm font-semibold">Calm Clinical Space</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Dentist Profile Section (Sample / Demo Profiles Only) -->
+    <section id="dentists" class="py-20 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <div class="inline-flex flex-wrap items-center gap-2 mb-2">
+              <span class="text-xs font-bold uppercase tracking-[0.14em] text-tealmed-600">Our Dentists</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-tealmed-50 border border-tealmed-500/30 text-[11px] font-semibold text-tealmed-600">
+                Sample / Demo Profiles — Replace Before Launch
+              </span>
+            </div>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy-900">
+              Dental Team (Placeholders)
+            </h2>
+          </div>
+          <p class="text-xs text-slate-600 max-w-sm">
+            No real doctor names, degrees, or registrations are claimed. Replace these cards with verified clinic profiles.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Profile 1 -->
+          <article class="rounded-2xl bg-skysoft-50 border border-skysoft-100 overflow-hidden shadow-card hover:shadow-cardHover transition reveal">
+            <div class="h-52 bg-gradient-to-br from-navy-900 to-navy-800 flex items-center justify-center relative">
+              <div class="w-24 h-24 rounded-full bg-white/10 border-2 border-tealmed-400/60 flex items-center justify-center text-tealmed-400 font-heading text-2xl font-bold">
+                D1
+              </div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-tealmed-600 text-white text-[10px] font-bold uppercase tracking-wider">
+                Sample / Demo Profile
+              </span>
+            </div>
+            <div class="p-6 space-y-2">
+              <h3 class="font-heading text-lg font-bold text-navy-900">Lead Dentist — Name &amp; Qualification Placeholder</h3>
+              <p class="text-xs font-semibold text-tealmed-600">[Focus Area / Specialty Placeholder]</p>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Replace with verified biography, registration details, and clinical experience after clinic confirmation.
+              </p>
+            </div>
+          </article>
+
+          <!-- Profile 2 -->
+          <article class="rounded-2xl bg-skysoft-50 border border-skysoft-100 overflow-hidden shadow-card hover:shadow-cardHover transition reveal">
+            <div class="h-52 bg-gradient-to-br from-navy-900 to-navy-800 flex items-center justify-center relative">
+              <div class="w-24 h-24 rounded-full bg-white/10 border-2 border-tealmed-400/60 flex items-center justify-center text-tealmed-400 font-heading text-2xl font-bold">
+                D2
+              </div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-tealmed-600 text-white text-[10px] font-bold uppercase tracking-wider">
+                Sample / Demo Profile
+              </span>
+            </div>
+            <div class="p-6 space-y-2">
+              <h3 class="font-heading text-lg font-bold text-navy-900">Associate Dentist — Name &amp; Qualification Placeholder</h3>
+              <p class="text-xs font-semibold text-tealmed-600">[Focus Area / Specialty Placeholder]</p>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Replace with verified biography, registration details, and clinical experience after clinic confirmation.
+              </p>
+            </div>
+          </article>
+
+          <!-- Profile 3 -->
+          <article class="rounded-2xl bg-skysoft-50 border border-skysoft-100 overflow-hidden shadow-card hover:shadow-cardHover transition reveal">
+            <div class="h-52 bg-gradient-to-br from-navy-900 to-navy-800 flex items-center justify-center relative">
+              <div class="w-24 h-24 rounded-full bg-white/10 border-2 border-tealmed-400/60 flex items-center justify-center text-tealmed-400 font-heading text-2xl font-bold">
+                D3
+              </div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-tealmed-600 text-white text-[10px] font-bold uppercase tracking-wider">
+                Sample / Demo Profile
+              </span>
+            </div>
+            <div class="p-6 space-y-2">
+              <h3 class="font-heading text-lg font-bold text-navy-900">Visiting Specialist — Name &amp; Qualification Placeholder</h3>
+              <p class="text-xs font-semibold text-tealmed-600">[Focus Area / Specialty Placeholder]</p>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Replace with verified biography, registration details, and clinical experience after clinic confirmation.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Appointment Booking Form (with WhatsApp integration) -->
+    <section id="booking" class="py-20 lg:py-24 bg-skysoft-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Info & Editable WhatsApp Control -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.14em] text-tealmed-600">Appointment Request</span>
+              <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">
+                Request Your Visit
+              </h2>
+              <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+                Submitting this form prepares a pre-filled WhatsApp appointment request. Please note that appointments are <strong>not automatically confirmed</strong> until the clinic replies.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-skysoft-100 shadow-card space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-bold uppercase tracking-wider text-navy-900">Editable WhatsApp Target</p>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-tealmed-50 text-tealmed-600 border border-tealmed-500/25">Demo Control</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Use <strong>+91 88605 88795</strong> for WhatsApp only after confirming it is WhatsApp-enabled.
+              </p>
+              <div class="flex gap-2">
+                <input type="text" id="waInlineInput" value="918860588795" aria-label="Editable WhatsApp Number" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-skysoft-50 border border-skysoft-100 text-sm font-mono text-navy-900 focus:outline-none focus:ring-2 focus:ring-tealmed-500" />
+                <button type="button" id="waInlineSaveBtn" class="px-4 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition shrink-0">
+                  Update
+                </button>
+              </div>
+              <p class="text-[11px] text-slate-500">
+                Active target: <code id="waTargetReadout" class="font-bold text-navy-900">918860588795</code>
+              </p>
+            </div>
+
+            <!-- Booking Summary / Confirmation Preview Card (shown after submit) -->
+            <div id="bookingConfirmationCard" class="hidden p-5 rounded-2xl bg-tealmed-50 border border-tealmed-500/40 space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-tealmed-600">Request Prepared</p>
+              <p id="bookingSummaryText" class="text-xs text-navy-900 whitespace-pre-wrap font-sans leading-relaxed"></p>
+              <p class="text-[11px] text-navy-800 font-semibold pt-1">
+                Note: Your request is NOT automatically confirmed until the clinic replies.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Booking Form -->
+          <div class="lg:col-span-7 reveal">
+            <form id="appointmentForm" novalidate class="p-6 sm:p-10 rounded-3xl bg-white border border-skysoft-100 shadow-card space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="patientName" class="block text-sm font-semibold text-navy-900 mb-1.5">Full Name <span class="text-tealmed-600">*</span></label>
+                  <input type="text" id="patientName" required placeholder="Enter your full name" class="w-full px-4 py-3 rounded-xl bg-skysoft-50 border border-skysoft-100 text-navy-900 text-sm focus:outline-none focus:ring-2 focus:ring-tealmed-500" />
+                  <p class="form-error hidden text-xs text-rose-600 mt-1">Please enter your full name.</p>
+                </div>
+                <div>
+                  <label for="patientPhone" class="block text-sm font-semibold text-navy-900 mb-1.5">Phone Number <span class="text-tealmed-600">*</span></label>
+                  <input type="tel" id="patientPhone" required placeholder="e.g., 88605XXXXX" class="w-full px-4 py-3 rounded-xl bg-skysoft-50 border border-skysoft-100 text-navy-900 text-sm focus:outline-none focus:ring-2 focus:ring-tealmed-500" />
+                  <p class="form-error hidden text-xs text-rose-600 mt-1">Please enter a valid phone number (at least 8 digits).</p>
+                </div>
+              </div>
+
+              <div>
+                <label for="serviceSelect" class="block text-sm font-semibold text-navy-900 mb-1.5">Service Interested In <span class="text-tealmed-600">*</span></label>
+                <select id="serviceSelect" required class="w-full px-4 py-3 rounded-xl bg-skysoft-50 border border-skysoft-100 text-navy-900 text-sm focus:outline-none focus:ring-2 focus:ring-tealmed-500">
+                  <option value="">Select a sample service...</option>
+                  <option value="Dental Check-up & Consultation">Dental Check-up &amp; Consultation</option>
+                  <option value="Teeth Cleaning & Scaling">Teeth Cleaning &amp; Scaling</option>
+                  <option value="Teeth Whitening">Teeth Whitening</option>
+                  <option value="Tooth Fillings & Restorations">Tooth Fillings &amp; Restorations</option>
+                  <option value="Root Canal Treatment">Root Canal Treatment</option>
+                  <option value="Braces & Aligners">Braces &amp; Aligners</option>
+                  <option value="Dental Implants">Dental Implants</option>
+                  <option value="Cosmetic Dentistry">Cosmetic Dentistry</option>
+                </select>
+                <p class="form-error hidden text-xs text-rose-600 mt-1">Please select a dental service.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="preferredDate" class="block text-sm font-semibold text-navy-900 mb-1.5">Preferred Date <span class="text-tealmed-600">*</span></label>
+                  <input type="date" id="preferredDate" required class="w-full px-4 py-3 rounded-xl bg-skysoft-50 border border-skysoft-100 text-navy-900 text-sm focus:outline-none focus:ring-2 focus:ring-tealmed-500" />
+                  <p class="form-error hidden text-xs text-rose-600 mt-1">Please select a preferred date.</p>
+                </div>
+                <div>
+                  <label for="preferredTime" class="block text-sm font-semibold text-navy-900 mb-1.5">Preferred Time Slot <span class="text-tealmed-600">*</span></label>
+                  <select id="preferredTime" required class="w-full px-4 py-3 rounded-xl bg-skysoft-50 border border-skysoft-100 text-navy-900 text-sm focus:outline-none focus:ring-2 focus:ring-tealmed-500">
+                    <option value="">Select a time slot...</option>
+                    <option value="Morning">Morning (subject to clinic hours)</option>
+                    <option value="Afternoon">Afternoon (subject to clinic hours)</option>
+                    <option value="Evening">Evening (subject to clinic hours)</option>
+                  </select>
+                  <p class="form-error hidden text-xs text-rose-600 mt-1">Please select a preferred time slot.</p>
+                </div>
+              </div>
+
+              <div>
+                <label for="patientMessage" class="block text-sm font-semibold text-navy-900 mb-1.5">Additional Message</label>
+                <textarea id="patientMessage" rows="3" placeholder="Any dental concerns, sensitivity, or questions for the clinic..." class="w-full px-4 py-3 rounded-xl bg-skysoft-50 border border-skysoft-100 text-navy-900 text-sm focus:outline-none focus:ring-2 focus:ring-tealmed-500"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-tealmed-600 text-white font-semibold text-sm sm:text-base hover:bg-tealmed-500 transition shadow-tealGlow">
+                Send Appointment Request via WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQs -->
+    <section id="faq" class="py-20 lg:py-24 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.14em] text-tealmed-600">FAQs</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">
+            Frequently Asked Questions
+          </h2>
+          <p class="text-xs text-slate-600 mt-2">Editable placeholder answers — confirm clinic specifics before launch.</p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="accordion-item bg-skysoft-50 rounded-2xl border border-skysoft-100 overflow-hidden reveal" data-open="true">
+            <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-navy-900">
+              <span>What should I expect on my first visit?</span>
+              <svg class="accordion-chevron w-5 h-5 text-tealmed-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Placeholder answer: Your first visit typically starts with a brief conversation about your dental concerns and history, followed by an examination and discussion of possible next steps.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-skysoft-50 rounded-2xl border border-skysoft-100 overflow-hidden reveal" data-open="false">
+            <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-navy-900">
+              <span>Is my appointment confirmed immediately after submitting the form?</span>
+              <svg class="accordion-chevron w-5 h-5 text-tealmed-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                No. Submitting the form opens a pre-filled WhatsApp request. Your appointment is confirmed only after the clinic replies to confirm availability.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-skysoft-50 rounded-2xl border border-skysoft-100 overflow-hidden reveal" data-open="false">
+            <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-navy-900">
+              <span>How can I confirm actual clinic timings and consultation fees?</span>
+              <svg class="accordion-chevron w-5 h-5 text-tealmed-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Placeholder answer: Please call +91 88605 88795 directly to confirm current clinic timings, service availability, and consultation fees. No fees or timings are fabricated in this demo.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-skysoft-50 rounded-2xl border border-skysoft-100 overflow-hidden reveal" data-open="false">
+            <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-navy-900">
+              <span>What if I feel anxious about dental visits?</span>
+              <svg class="accordion-chevron w-5 h-5 text-tealmed-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Placeholder answer: Mention any concerns in your booking message or when you arrive so the dental team can pace the consultation comfortably.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-skysoft-50 rounded-2xl border border-skysoft-100 overflow-hidden reveal" data-open="false">
+            <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-navy-900">
+              <span>Where is Unique Dental Care located?</span>
+              <svg class="accordion-chevron w-5 h-5 text-tealmed-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Devli, Sangam Vihar, New Delhi, India. Exact street address and landmark details should be updated in the Contact section below before launch.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Contact Section -->
+    <section id="contact" class="py-20 lg:py-24 bg-skysoft-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+        <div class="lg:col-span-5 space-y-5 reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.14em] text-tealmed-600">Contact Us</span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">
+              Visit or Reach Out
+            </h2>
+          </div>
+
+          <div class="space-y-3.5 text-sm">
+            <div class="p-4 rounded-2xl bg-white border border-skysoft-100 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-navy-900 text-tealmed-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Address (Editable)</p>
+                <p class="font-medium text-navy-900 mt-0.5">Devli, Sangam Vihar, New Delhi, India (exact street/landmark editable)</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-skysoft-100 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-tealmed-600 text-white flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Phone (Publicly Listed)</p>
+                <a href="tel:+918860588795" class="font-semibold text-navy-900 hover:text-tealmed-600 transition mt-0.5 block">+91 88605 88795</a>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-skysoft-100 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-navy-900 text-tealmed-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Email</p>
+                <p class="font-medium text-navy-900 mt-0.5">[email placeholder — to be updated]</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-skysoft-100 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-navy-900 text-tealmed-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Working Hours</p>
+                <p class="font-medium text-navy-900 mt-0.5">[Timings to be confirmed by the clinic]</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded Google Maps Iframe -->
+        <div class="lg:col-span-7 flex flex-col gap-2.5 reveal">
+          <div class="flex-1 min-h-[340px] rounded-3xl overflow-hidden border border-skysoft-100 shadow-card bg-white">
+            <iframe
+              title="Map of Devli, Sangam Vihar, New Delhi"
+              src="https://www.google.com/maps?q=Devli,+Sangam+Vihar,+New+Delhi,+India&output=embed"
+              class="w-full h-full min-h-[340px] border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+          <p class="text-xs text-slate-500">General Devli, Sangam Vihar area map placeholder. Update with exact verified clinic pin prior to launch.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Professional Footer -->
+  <footer class="bg-navy-950 text-white/85 pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-tealmed-600 text-white flex items-center justify-center font-heading font-extrabold">
+              UD
+            </div>
+            <div>
+              <p class="font-heading text-lg font-bold text-white">Unique Dental Care</p>
+              <p class="text-xs text-tealmed-400">Devli, Sangam Vihar, New Delhi</p>
+            </div>
+          </div>
+          <p class="text-sm text-white/70 max-w-md leading-relaxed">
+            Client presentation demo website. All sample services, dentist profiles, timings, fees, and photos are replaceable placeholders and make no medical claims.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <a href="#contact" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs hover:bg-tealmed-600 transition">Instagram [Demo]</a>
+            <a href="#contact" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs hover:bg-tealmed-600 transition">Facebook [Demo]</a>
+            <button type="button" id="footerWaBtn" class="px-3 py-1.5 rounded-lg bg-tealmed-600 text-white text-xs font-semibold hover:bg-tealmed-500 transition">
+              WhatsApp Enquiry
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">Quick Links</h3>
+          <ul class="space-y-2 text-sm text-white/75">
+            <li><a href="#home" class="hover:text-tealmed-400 transition">Home</a></li>
+            <li><a href="#about" class="hover:text-tealmed-400 transition">About Clinic</a></li>
+            <li><a href="#services" class="hover:text-tealmed-400 transition">Dental Services</a></li>
+            <li><a href="#process" class="hover:text-tealmed-400 transition">Care Process</a></li>
+            <li><a href="#gallery" class="hover:text-tealmed-400 transition">Gallery</a></li>
+            <li><a href="#faq" class="hover:text-tealmed-400 transition">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">Contact Info</h3>
+          <ul class="space-y-2 text-sm text-white/75">
+            <li>Devli, Sangam Vihar, New Delhi</li>
+            <li><a href="tel:+918860588795" class="hover:text-tealmed-400 transition">+91 88605 88795</a></li>
+            <li>[email placeholder]</li>
+            <li>[Timings to be confirmed]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
+        <p>© <span id="yearSpan">2027</span> Unique Dental Care — Client Presentation Demo.</p>
+        <p>Demo Material • Replace with Verified Clinic Details</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button + Small Edit/Gear Trigger -->
+  <div class="fixed bottom-5 right-5 z-40 flex items-center gap-2">
+    <button
+      type="button"
+      id="openWaConfigFab"
+      title="Edit WhatsApp Number"
+      aria-label="Edit WhatsApp Number"
+      class="w-10 h-10 rounded-full bg-navy-900 text-tealmed-400 border border-white/20 shadow-lg hover:bg-navy-800 transition flex items-center justify-center"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+    </button>
+    <a
+      id="floatingWaBtn"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Request appointment on WhatsApp"
+      title="Request appointment on WhatsApp"
+      class="wa-pulse inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-tealmed-600 text-white font-semibold text-sm shadow-tealGlow hover:bg-tealmed-500 transition"
+    >
+      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43ZM12.08 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.23-.37a9.85 9.85 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+      </svg>
+      <span class="hidden sm:inline">WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- Lightbox Modal (Prev / Next / Close) -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/92 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Gallery Lightbox">
+    <button type="button" id="lightboxClose" aria-label="Close Lightbox" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 text-white hover:bg-tealmed-600 transition flex items-center justify-center">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <button type="button" id="lightboxPrev" aria-label="Previous Image" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 text-white hover:bg-tealmed-600 transition flex items-center justify-center">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <div class="max-w-4xl w-full space-y-3 px-10 sm:px-14">
+      <img id="lightboxImg" src="" alt="Expanded clinic gallery preview" class="w-full max-h-[76vh] object-contain mx-auto rounded-2xl border border-white/20" />
+      <p id="lightboxCaption" class="text-center text-sm text-tealmed-400 font-medium"></p>
+    </div>
+    <button type="button" id="lightboxNext" aria-label="Next Image" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 text-white hover:bg-tealmed-600 transition flex items-center justify-center">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <!-- WhatsApp Config Modal -->
+  <div id="waConfigModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/85 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Edit WhatsApp Number">
+    <div class="max-w-md w-full bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-skysoft-100 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-tealmed-600">Demo Presenter Control</p>
+          <h3 class="font-heading text-xl font-bold text-navy-900 mt-0.5">Edit WhatsApp Number</h3>
+        </div>
+        <button type="button" id="closeWaModal" aria-label="Close Modal" class="w-8 h-8 rounded-full hover:bg-skysoft-50 flex items-center justify-center text-navy-900">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Use <strong>+91 88605 88795</strong> for WhatsApp only after confirming it is WhatsApp-enabled. Enter digits with country code (no spaces or plus sign):
+      </p>
+      <input type="text" id="waModalInput" value="918860588795" class="w-full px-4 py-3 rounded-xl bg-skysoft-50 border border-skysoft-100 text-sm font-mono text-navy-900 focus:outline-none focus:ring-2 focus:ring-tealmed-500" />
+      <div class="flex justify-end gap-2.5 pt-1">
+        <button type="button" id="cancelWaModal" class="px-4 py-2.5 rounded-xl border border-skysoft-100 text-xs font-semibold text-navy-900 hover:bg-skysoft-50">Cancel</button>
+        <button type="button" id="saveWaModalBtn" class="px-5 py-2.5 rounded-xl bg-tealmed-600 text-white text-xs font-semibold hover:bg-tealmed-500">Save Number</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="fixed bottom-24 right-5 z-50 hidden max-w-xs rounded-2xl bg-navy-900 text-white px-5 py-3.5 shadow-2xl border border-tealmed-400/40 text-xs font-medium" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      let whatsappNumber = '918860588795';
+
+      // Set current year
+      const yearSpan = document.getElementById('yearSpan');
+      if (yearSpan) yearSpan.textContent = String(new Date().getFullYear());
+
+      // Set minimum date on booking date picker to today
+      const dateInput = document.getElementById('preferredDate');
+      if (dateInput) {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        dateInput.min = `${yyyy}-${mm}-${dd}`;
+      }
+
+      // Toast helper
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 3800);
+      }
+
+      // WhatsApp URL builder & sync
+      function sanitizeDigits(val) {
+        const digits = String(val || '').replace(/\D/g, '');
+        return digits.length >= 8 ? digits : '918860588795';
+      }
+
+      function buildWaUrl(text) {
+        return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+      }
+
+      function syncWaUi() {
+        const readout = document.getElementById('waTargetReadout');
+        const inlineIn = document.getElementById('waInlineInput');
+        const modalIn = document.getElementById('waModalInput');
+        const fab = document.getElementById('floatingWaBtn');
+        if (readout) readout.textContent = whatsappNumber;
+        if (inlineIn) inlineIn.value = whatsappNumber;
+        if (modalIn) modalIn.value = whatsappNumber;
+        if (fab) {
+          fab.href = buildWaUrl('Hello Unique Dental Care (Devli, Sangam Vihar), I would like to request an appointment.');
+        }
+      }
+
+      // WhatsApp Inline & Modal Controls
+      const waConfigModal = document.getElementById('waConfigModal');
+      function openWaModal() {
+        const modalIn = document.getElementById('waModalInput');
+        if (modalIn) modalIn.value = whatsappNumber;
+        waConfigModal?.classList.remove('hidden');
+        waConfigModal?.classList.add('flex');
+      }
+      function closeWaModal() {
+        waConfigModal?.classList.add('hidden');
+        waConfigModal?.classList.remove('flex');
+      }
+
+      ['openWaConfigTop', 'openWaConfigFab'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('click', openWaModal);
+      });
+      ['closeWaModal', 'cancelWaModal'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('click', closeWaModal);
+      });
+      document.getElementById('saveWaModalBtn')?.addEventListener('click', () => {
+        whatsappNumber = sanitizeDigits(document.getElementById('waModalInput')?.value);
+        syncWaUi();
+        closeWaModal();
+        showToast(`WhatsApp target updated to ${whatsappNumber}`);
+      });
+      document.getElementById('waInlineSaveBtn')?.addEventListener('click', () => {
+        whatsappNumber = sanitizeDigits(document.getElementById('waInlineInput')?.value);
+        syncWaUi();
+        showToast(`WhatsApp target updated to ${whatsappNumber}`);
+      });
+      document.getElementById('footerWaBtn')?.addEventListener('click', () => {
+        window.open(buildWaUrl('Hello Unique Dental Care (Devli, Sangam Vihar), I would like to enquire about dental services.'), '_blank', 'noopener,noreferrer');
+      });
+
+      // Mobile Hamburger Menu
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+      function setDrawer(open) {
+        mobileDrawer?.classList.toggle('hidden', !open);
+        mobileMenuBtn?.setAttribute('aria-expanded', String(open));
+        if (mobileMenuIcon) {
+          mobileMenuIcon.innerHTML = open
+            ? '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />'
+            : '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />';
+        }
+      }
+      mobileMenuBtn?.addEventListener('click', () => setDrawer(mobileDrawer?.classList.contains('hidden')));
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => link.addEventListener('click', () => setDrawer(false)));
+
+      // IntersectionObserver Reveal Animations
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Service Filtering Tabs
+      const serviceTabs = document.querySelectorAll('.service-tab');
+      const serviceCards = document.querySelectorAll('.service-card');
+      serviceTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const filter = tab.dataset.serviceFilter;
+          serviceTabs.forEach((t) => {
+            t.className = 'service-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-navy-900 border border-skysoft-100 hover:border-tealmed-500 transition';
+          });
+          tab.className = 'service-tab px-4 py-2 rounded-xl text-sm font-semibold bg-navy-900 text-white transition shadow-sm';
+          serviceCards.forEach((card) => {
+            card.classList.toggle('hidden', !(filter === 'all' || card.dataset.category === filter));
+          });
+        });
+      });
+
+      // Book This Service -> pre-select & scroll smoothly
+      const serviceSelect = document.getElementById('serviceSelect');
+      document.querySelectorAll('[data-select-service]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const svc = btn.dataset.selectService || '';
+          if (serviceSelect) serviceSelect.value = svc;
+          document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+          showToast(`Selected "${svc}" in the booking form.`);
+        });
+      });
+
+      // Gallery Lightbox (Prev / Next / Close / Escape / Arrow keys)
+      const galleryBtns = Array.from(document.querySelectorAll('.gallery-btn'));
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      let currentIdx = 0;
+
+      function openLightbox(idx) {
+        currentIdx = (idx + galleryBtns.length) % galleryBtns.length;
+        const btn = galleryBtns[currentIdx];
+        if (!btn || !lightboxModal || !lightboxImg) return;
+        lightboxImg.src = btn.dataset.full || '';
+        if (lightboxCaption) lightboxCaption.textContent = btn.dataset.caption || '';
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+      }
+      function closeLightbox() {
+        lightboxModal?.classList.add('hidden');
+        lightboxModal?.classList.remove('flex');
+      }
+
+      galleryBtns.forEach((btn, idx) => btn.addEventListener('click', () => openLightbox(idx)));
+      document.getElementById('lightboxClose')?.addEventListener('click', closeLightbox);
+      document.getElementById('lightboxPrev')?.addEventListener('click', () => openLightbox(currentIdx - 1));
+      document.getElementById('lightboxNext')?.addEventListener('click', () => openLightbox(currentIdx + 1));
+      lightboxModal?.addEventListener('click', (e) => { if (e.target === lightboxModal) closeLightbox(); });
+      document.addEventListener('keydown', (e) => {
+        if (lightboxModal?.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(currentIdx - 1);
+        if (e.key === 'ArrowRight') openLightbox(currentIdx + 1);
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.accordion-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.accordion-item');
+          if (!item) return;
+          const isOpen = item.getAttribute('data-open') === 'true';
+          item.setAttribute('data-open', String(!isOpen));
+        });
+      });
+
+      // Appointment Booking Form Validation & WhatsApp Redirect
+      const appointmentForm = document.getElementById('appointmentForm');
+      const confirmationCard = document.getElementById('bookingConfirmationCard');
+      const summaryText = document.getElementById('bookingSummaryText');
+
+      appointmentForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        appointmentForm.querySelectorAll('.form-error').forEach((err) => err.classList.add('hidden'));
+
+        const nameEl = document.getElementById('patientName');
+        const phoneEl = document.getElementById('patientPhone');
+        const svcEl = document.getElementById('serviceSelect');
+        const dateEl = document.getElementById('preferredDate');
+        const timeEl = document.getElementById('preferredTime');
+        const msgEl = document.getElementById('patientMessage');
+
+        const name = (nameEl?.value || '').trim();
+        const phone = (phoneEl?.value || '').trim();
+        const service = (svcEl?.value || '').trim();
+        const date = (dateEl?.value || '').trim();
+        const time = (timeEl?.value || '').trim();
+        const message = (msgEl?.value || '').trim();
+
+        let valid = true;
+        if (name.length < 2) { nameEl?.nextElementSibling?.classList.remove('hidden'); valid = false; }
+        if (phone.replace(/\D/g, '').length < 8) { phoneEl?.nextElementSibling?.classList.remove('hidden'); valid = false; }
+        if (!service) { svcEl?.nextElementSibling?.classList.remove('hidden'); valid = false; }
+        if (!date) { dateEl?.nextElementSibling?.classList.remove('hidden'); valid = false; }
+        if (!time) { timeEl?.nextElementSibling?.classList.remove('hidden'); valid = false; }
+
+        if (!valid) {
+          showToast('Please complete all required fields.');
+          return;
+        }
+
+        const formatted = [
+          'Hello Unique Dental Care (Devli, Sangam Vihar, New Delhi),',
+          'Appointment Request:',
+          `• Name: ${name}`,
+          `• Phone: ${phone}`,
+          `• Service: ${service}`,
+          `• Preferred Date: ${date}`,
+          `• Preferred Time Slot: ${time}`,
+          `• Message: ${message || 'None'}`,
+          '',
+          '(Note: This request is not automatically confirmed until the clinic replies.)',
+        ].join('\n');
+
+        if (summaryText) summaryText.textContent = formatted;
+        confirmationCard?.classList.remove('hidden');
+        showToast('Request prepared! Opening WhatsApp...');
+        window.open(buildWaUrl(formatted), '_blank', 'noopener,noreferrer');
+      });
+
+      // Initialize WhatsApp links
+      syncWaUi();
+    })();
+  </script>
+</body>
+</html>
